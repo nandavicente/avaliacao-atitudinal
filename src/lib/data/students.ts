@@ -1,4 +1,5 @@
 //armazenar os dados ficticios dos estudantes
+import type { Student } from "../../types/domain";
 
 export const MOCK_STUDENTS = [
      {
@@ -151,4 +152,4 @@ export const MOCK_STUDENTS = [
         createdAt: "2026-02-10T10:20:00Z",
         updatedAt: "2026-02-10T10:20:00Z"
     }
-] as const;
+] as const satisfies readonly Student[];//mantem os dados e verifica compatibilidade
