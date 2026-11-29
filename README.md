@@ -35,7 +35,25 @@ The easiest way to deploy your Next.js app is to use the [Vercel Platform](https
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
 
-Etapa 3:
+Etapa 2:
+## Diagrama Entidade-Relacionamento (PostgreSQL)
+
+O Diagrama ER traduz diretamente o Diagrama de Classes (UML) para o modelo relacional do **PostgreSQL**, garantindo correspondência exata entre as entidades conceituais e as tabelas do banco.
+
+### Alinhamento entre UML e ER
+* **Mapeamento 1:1 de classes e atributos:** Todas as 10 classes do UML foram convertidas em tabelas seguindo a convenção `snake_case` (ex.: `AttitudeEvaluation` → `attitude_evaluations`, `birthDate` → `birth_date`).
+* **Resolução de relacionamentos N:N:** As duas associações muitos-para-muitos do UML (`Guardian` ↔ `Student` e `Teacher` ↔ `ClassGroup`) foram materializadas nas tabelas associativas `student_guardians` e `teacher_class_groups`, com restrição `UNIQUE` nos pares de chaves estrangeiras para evitar vínculos duplicados.
+* **Coerência de imutabilidade:** Assim como no UML, a tabela `self_assessments` (e as tabelas associativas) não possui `updated_at`, pois autoavaliações não são editadas após o envio.
+
+### Decisões de modelagem no PostgreSQL
+* **Chaves primárias (`UUID`):** Todas as tabelas utilizam `id UUID PRIMARY KEY` em vez de `SERIAL`, evitando expor a ordem de criação dos registros e garantindo segurança em URLs.
+* **Datas e horários (`TIMESTAMPTZ`):** Todas as tabelas possuem `created_at TIMESTAMPTZ NOT NULL DEFAULT now()` e, nas tabelas mutáveis, `updated_at TIMESTAMPTZ`, preservando o fuso horário em todos os instantes.
+* **Enumerações e tipos numéricos:** As enumerações do UML foram traduzidas para restrições `CHECK` (`students.status`, `attitude_evaluations.type` e `self_assessments.score`). A pontuação da autoavaliação usa `INTEGER` (escala 1 a 4), evitando imprecisões de `FLOAT`.
+* **Unicidade e integridade referencial:** Campos de identificação natural receberam `UNIQUE` (`students.registration`, `teachers.email`, `guardians.email` e `attitude_categories.name`). Chaves estrangeiras que representam composição ligada ao estudante utilizam `ON DELETE CASCADE` para evitar registros órfãos.
+* **Campos opcionais:** `enrollments.end_date` (matrícula ainda ativa), `attitude_evaluations.note` e `self_assessments.comment` (observação qualitativa opcional) e `feedbacks.published_at` (devolutiva em rascunho) permitem `NULL`.
+* **Índices de consulta frequente:** Foram definidos índices para otimizar as consultas principais do sistema — como `idx_attitude_evaluations_student_date` em `(student_id, date)` para o histórico e alerta precoce, `idx_enrollments_class_group` para a listagem de turmas e `idx_students_status` para filtros de status. As restrições de `CHECK`, `ON DELETE CASCADE` e índices estão resumidos na legenda do diagrama para facilitar a leitura.
+
+Etapa 4:
 ### Mock de estudantes
 
 Optamos por cadastrar 15 estudantes fictícios para testar a interface com diferentes registros, contemplando os três status definidos no modelo de domínio: `active`, `inactive` e `transferred`.
