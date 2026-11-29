@@ -1,10 +1,9 @@
 "use client";
 
-import { getStudent } from "@/lib/data";
 import type { Student, StudentStatus } from "../../types/domain";
 import styles from "./student-card.module.css";
 
-type StudentCardPropriedades = {
+type StudentCardProps = {
   //aq pra definir quais informacoes o componente devera receber
   student: Student;
 };
@@ -22,7 +21,7 @@ const STATUS_STYLES: Record<StudentStatus, string> = {
   transferred: styles.transferred
 };
 
-export function StudentCard({ student }: StudentCardPropriedades) {
+export function StudentCard({ student }: StudentCardProps) {
   return (
     <article className={styles.card} aria-label={`Estudante: ${student.name}`}>
       <header className={styles.header}>

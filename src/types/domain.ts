@@ -107,6 +107,20 @@ export type Intervention = {
   updatedAt: string;
 };
 
+export type StudentGuardian = {
+    id: string;
+    studentId: string;
+    guardianId: string;
+    createdAt: string;
+};
+
+export type TeacherClassGroup = {
+    id: string;
+    teacherId: string;
+    classGroupId: string;
+    createdAt: string;
+};
+
 // Resultado de uma operação do sistema (padrão do livro, seção 3.4.12)
 export type ActionResult<T> =
   | { ok: true; data: T }
