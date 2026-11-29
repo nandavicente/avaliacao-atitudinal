@@ -61,3 +61,15 @@ Para executar os testes:
 ```bash
 npx tsx scripts/test-students.ts
 ```
+etapa 4:
+Componente StudentCard
+
+O componente StudentCard foi desenvolvido para apresentar o nome, a matrícula e o status de cada estudante. Optamos por receber os dados através de props tipadas, permitindo reutilizar o componente sem que ele precise conhecer a origem dessas informações.
+
+Utilizamos tags semânticas, como article, header, dl, dt e dd, juntamente com o atributo aria-label, para melhorar a organização e a acessibilidade do conteúdo.
+
+Os status foram traduzidos para português apenas na apresentação, mantendo os valores originais definidos no domínio. Também utilizamos cores diferentes para facilitar a identificação de cada situação, sem depender exclusivamente das cores.
+
+Para a estilização, escolhemos CSS Modules, evitando conflitos com outras folhas de estilo do projeto. Mantivemos a identidade visual do protótipo anterior e utilizamos media queries para adaptar os cartões a telas menores.
+
+O componente não realiza consultas nem gerencia estados, pois decidimos manter essas responsabilidades na página que o utiliza, deixando o StudentCard responsável apenas pela apresentação dos dados.
