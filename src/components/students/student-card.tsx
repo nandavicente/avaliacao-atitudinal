@@ -24,7 +24,7 @@ const STATUS_STYLES: Record<StudentStatus, string> = {
 
 export function StudentCard({ student }: StudentCardPropriedades) {
   return (
-    <article className={styles.card} aria-label={"Estudante: ${student.name}"}>
+    <article className={styles.card} aria-label={`Estudante: ${student.name}`}>
       <header className={styles.header}>
         <h2 className={styles.name}>{student.name}</h2>
       </header>
@@ -34,7 +34,7 @@ export function StudentCard({ student }: StudentCardPropriedades) {
         <dd>{student.registration}</dd>
         <dt>Status</dt>
         <dd>
-            <span className={'${styles.status} ${STATUS_STYLES[student.status]}'}>
+            <span className={`${styles.status} ${STATUS_STYLES[student.status]}`}>
                 {STATUS_LABELS[student.status]}
             </span>
         </dd>
