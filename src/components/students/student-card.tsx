@@ -12,13 +12,13 @@ const STATUS_LABELS: Record<StudentStatus, string> = {
   //record relaciona chaves e valores, no caso a studentstatus
   active: "Ativo",
   inactive: "Inativo",
-  transferred: "Transferido"
+  transferred: "Transferido",
 };
 
 const STATUS_STYLES: Record<StudentStatus, string> = {
   active: styles.active,
   inactive: styles.inactive,
-  transferred: styles.transferred
+  transferred: styles.transferred,
 };
 
 export function StudentCard({ student }: StudentCardProps) {
@@ -33,9 +33,9 @@ export function StudentCard({ student }: StudentCardProps) {
         <dd>{student.registration}</dd>
         <dt>Status</dt>
         <dd>
-            <span className={`${styles.status} ${STATUS_STYLES[student.status]}`}>
-                {STATUS_LABELS[student.status]}
-            </span>
+          <span className={`${styles.status} ${STATUS_STYLES[student.status]}`}>
+            {STATUS_LABELS[student.status]}
+          </span>
         </dd>
       </dl>
     </article>

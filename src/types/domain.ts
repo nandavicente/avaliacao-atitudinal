@@ -1,5 +1,4 @@
-
- // Tipos utilizados pelo sistema de avaliação atitudinal
+// Tipos utilizados pelo sistema de avaliação atitudinal
 
 // Valores permitidos para status, registros e pontuações
 export type StudentStatus = "active" | "inactive" | "transferred";
@@ -108,17 +107,17 @@ export type Intervention = {
 };
 
 export type StudentGuardian = {
-    id: string;
-    studentId: string;
-    guardianId: string;
-    createdAt: string;
+  id: string;
+  studentId: string;
+  guardianId: string;
+  createdAt: string;
 };
 
 export type TeacherClassGroup = {
-    id: string;
-    teacherId: string;
-    classGroupId: string;
-    createdAt: string;
+  id: string;
+  teacherId: string;
+  classGroupId: string;
+  createdAt: string;
 };
 
 // Resultado de uma operação do sistema (padrão do livro, seção 3.4.12)
