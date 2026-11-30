@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-    title: "Sistema de Avaliação Atitudinal",
-    description: "Marco 1 - Modelo de Domínio e Interface Mock",
+  title: "Sistema de Avaliação Atitudinal",
+  description: "Marco 1 - Modelo de Domínio e Interface Mock",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

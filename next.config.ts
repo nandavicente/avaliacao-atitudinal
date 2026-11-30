@@ -7,8 +7,8 @@ const nextConfig: NextConfig = {
   turbopack: {
     rules: {
       "*.css": {
-        condition:{
-          not:{
+        condition: {
+          not: {
             path: "*module.css",
           },
         },
