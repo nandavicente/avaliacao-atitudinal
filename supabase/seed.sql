@@ -1,0 +1,25 @@
+INSERT INTO public.students (
+  id,
+  name,
+  registration,
+  birth_date,
+  status,
+  guardian_access_authorized,
+  created_at,
+  updated_at
+) VALUES
+  ('a3b8c1d2-4e5f-4a67-8b90-123456789001', 'Ana Clara Silva', '20260001', '2010-03-15', 'active', true, '2026-02-10T08:00:00Z', '2026-02-10T08:00:00Z'),
+  ('a3b8c1d2-4e5f-4a67-8b90-123456789002', 'Bruno Henrique Silva', '20260002', '2009-07-22', 'active', true, '2026-02-10T08:10:00Z', '2026-02-10T08:10:00Z'),
+  ('a3b8c1d2-4e5f-4a67-8b90-123456789003', 'Caio Mendes Souza', '20260003', '2010-01-12', 'inactive', false, '2026-02-10T08:20:00Z', '2026-06-18T14:30:00Z'),
+  ('a3b8c1d2-4e5f-4a67-8b90-123456789004', 'Davi Lucas Oliveira', '20260004', '2009-11-08', 'transferred', false, '2026-02-10T08:30:00Z', '2026-08-12T10:15:00Z'),
+  ('a3b8c1d2-4e5f-4a67-8b90-123456789005', 'Elisa Rodrigues Santos', '20260005', '2010-05-27', 'active', true, '2026-02-10T08:40:00Z', '2026-03-05T09:20:00Z'),
+  ('a3b8c1d2-4e5f-4a67-8b90-123456789006', 'Fábio Teixeira Lima', '20260006', '2009-09-14', 'active', true, '2026-02-10T08:50:00Z', '2026-02-10T08:50:00Z'),
+  ('a3b8c1d2-4e5f-4a67-8b90-123456789007', 'Stefane Martins Costa', '20260007', '2010-04-21', 'active', true, '2026-02-10T09:00:00Z', '2026-02-10T09:00:00Z'),
+  ('a3b8c1d2-4e5f-4a67-8b90-123456789008', 'João Gabriel Pereira', '20260008', '2009-12-03', 'active', false, '2026-02-10T09:10:00Z', '2026-04-15T10:30:00Z'),
+  ('a3b8c1d2-4e5f-4a67-8b90-123456789009', 'Alana Ferreira Rocha', '20260009', '2010-06-18', 'active', true, '2026-02-10T09:20:00Z', '2026-02-10T09:20:00Z'),
+  ('a3b8c1d2-4e5f-4a67-8b90-123456789010', 'Pedro Augusto Ribeiro', '20260010', '2009-08-25', 'inactive', false, '2026-02-10T09:30:00Z', '2026-07-20T14:00:00Z'),
+  ('a3b8c1d2-4e5f-4a67-8b90-123456789011', 'Mariana Lopes Almeida', '20260011', '2010-02-11', 'active', true, '2026-02-10T09:40:00Z', '2026-02-10T09:40:00Z'),
+  ('a3b8c1d2-4e5f-4a67-8b90-123456789012', 'Lucas Vieira Gomes', '20260012', '2009-10-17', 'transferred', false, '2026-02-10T09:50:00Z', '2026-09-03T11:00:00Z'),
+  ('a3b8c1d2-4e5f-4a67-8b90-123456789013', 'Isabela Mendes Carvalho', '20260013', '2010-07-09', 'active', true, '2026-02-10T10:00:00Z', '2026-02-10T10:00:00Z'),
+  ('a3b8c1d2-4e5f-4a67-8b90-123456789014', 'Gabriel Santos Oliveira', '20260014', '2009-05-30', 'active', false, '2026-02-10T10:10:00Z', '2026-05-12T08:45:00Z'),
+  ('a3b8c1d2-4e5f-4a67-8b90-123456789015', 'Beatriz Alves Fernandes', '20260015', '2010-01-26', 'active', true, '2026-02-10T10:20:00Z', '2026-02-10T10:20:00Z');
