@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { getStudent } from "@/lib/data";
 import type { StudentStatus } from "@/types/domain";
+export const dynamic = "force-dynamic";
 
 const STATUS_LABELS: Record<StudentStatus, string> = {
   active: "Ativo",
