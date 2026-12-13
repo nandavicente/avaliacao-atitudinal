@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { StudentCard } from "@/components/students/student-card";
 import { listStudents } from "@/lib/data";
+export const dynamic = "force-dynamic";
 
 export default async function StudentsPage() {
   const students = await listStudents();

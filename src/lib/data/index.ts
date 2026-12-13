@@ -1,29 +1,55 @@
-import { MOCK_STUDENTS } from "./students";
-import type { Student } from "../../types/domain";
+import "server-only";
 
-const MOCK_DELAY_MS = 750;
-function delay(ms: number): Promise<void> {
-  return new Promise((resolve) => {
-    setTimeout(resolve, ms); //finaliza a Promise dps do tempo informado
-  });
-}
+import { createClient } from "@/lib/supabase/server";
+import type { Student } from "@/types/domain";
+import { toStudent } from "./student-mapper";
 
-//retorna todos os estudantes cadastrados no mock
+const UUID_PATTERN =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+// Retorna todos os estudantes cadastrados no banco.
 export async function listStudents(): Promise<Student[]> {
-  //async é assincrona e sempre retorna uma promise
-  await delay(MOCK_DELAY_MS); //aguarda a conclusao da promise pra continuar
-  return MOCK_STUDENTS.map((student) => ({ ...student })); //op spread pra copiar as propriedades de cada objeto
-  //cria um novo array e uma copia de cada estudante
+  const supabase = await createClient();
+
+  const { data, error } = await supabase
+    .from("students")
+    .select("*")
+    .order("registration", { ascending: true });
+
+  if (error) {
+    console.error("Erro ao listar estudantes:", error.message);
+
+    throw new Error("Não foi possível carregar os estudantes.");
+  }
+
+  return data.map(toStudent);
 }
 
-//busca um estudante a partir do seu id
-export async function getStudent(id: string): Promise<Student | null> {
-  //estudante se encontrado ou null se nao existir
-  await delay(MOCK_DELAY_MS); //simula o tempo de respost da consulta
+// Busca um estudante pelo seu ID.
+export async function getStudent(
+  id: string
+): Promise<Student | null> {
+  if (!UUID_PATTERN.test(id)) {
+    return null;
+  }
 
-  const student = MOCK_STUDENTS.find((student) => student.id === id); //percorre o array procurando um id correspondente
+  const supabase = await createClient();
 
-  if (!student) return null;
+  const { data, error } = await supabase
+    .from("students")
+    .select("*")
+    .eq("id", id)
+    .maybeSingle();
 
-  return { ...student }; //retorna uma copia do objt encontrado
+  if (error) {
+    console.error("Erro ao buscar estudante:", error.message);
+
+    throw new Error("Não foi possível carregar o estudante.");
+  }
+
+  if (!data) {
+    return null;
+  }
+
+  return toStudent(data);
 }

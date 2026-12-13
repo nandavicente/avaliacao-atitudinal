@@ -1,4 +1,3 @@
-"use client";
 
 import type { Student, StudentStatus } from "../../types/domain";
 import styles from "./student-card.module.css";
