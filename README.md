@@ -3,7 +3,7 @@
 Marco de Produção 1: Modelo de Domínio e Interface Mock.
 Marco de Produção 2: Componentes, Banco e Visualização.
 
-**URL pública (Vercel):** https://COLOCAR-A-URL.vercel.app
+**URL pública (Vercel):** https://avaliacao-atitudinal-zeta.vercel.app
 
 Sistema web para registrar e acompanhar a avaliação atitudinal de estudantes do Ensino Básico (Fundamental I, II e Médio), com cenário piloto no Ensino Médio Integrado do IFNMG Campus Montes Claros.
 
